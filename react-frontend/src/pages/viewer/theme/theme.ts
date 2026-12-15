@@ -15,7 +15,7 @@ export const DEFAULT_RADIUS: FormRadius = "medium";
 // Self-hosted fonts (see fonts.ts); the rest of each stack is the fallback while they load.
 export const FONT_STACKS: Record<FormFont, string> = {
   system: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
-  inter: '"Inter", ui-sans-serif, system-ui, sans-serif',
+  inter: '"Geist Variable", ui-sans-serif, system-ui, sans-serif',
   lora: '"Lora", Georgia, "Times New Roman", serif',
   "jetbrains-mono": '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
 };

@@ -21,9 +21,9 @@
 @theme static {
   --color-white: light-dark(#fff, #30302e);
 
-  --color-slate-50: light-dark(oklch(98.4% 0.003 247.858), #262624);
-  --color-slate-100: light-dark(oklch(96.8% 0.007 247.896), #3a3a37);
-  --color-slate-200: light-dark(oklch(92.9% 0.013 255.508), #44433f);
+  --color-slate-50: light-dark(#faf8f5, #262624);
+  --color-slate-100: light-dark(#f6f4ef, #3a3a37);
+  --color-slate-200: light-dark(#e9e6df, #44433f);
   --color-slate-300: light-dark(oklch(86.9% 0.022 252.894), #57554f);
   --color-slate-400: light-dark(oklch(70.4% 0.04 256.788), #7d7b73);
   --color-slate-500: light-dark(oklch(54% 0.046 257.417), #aeaca3);

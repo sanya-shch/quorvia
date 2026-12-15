@@ -6,13 +6,7 @@ import type { FormFont } from "@quorvia/shared-types";
 // Latin and Cyrillic subsets are bundled, and each font is a lazy chunk loaded when selected.
 const loaders: Record<FormFont, (() => Promise<unknown>) | null> = {
   system: null,
-  inter: () =>
-    Promise.all([
-      import("@fontsource/inter/latin-400.css"),
-      import("@fontsource/inter/latin-700.css"),
-      import("@fontsource/inter/cyrillic-400.css"),
-      import("@fontsource/inter/cyrillic-700.css"),
-    ]),
+  inter: () => import("@fontsource-variable/geist"),
   lora: () =>
     Promise.all([
       import("@fontsource/lora/latin-400.css"),

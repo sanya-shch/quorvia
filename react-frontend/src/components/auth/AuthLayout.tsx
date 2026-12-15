@@ -20,7 +20,6 @@ function Logo() {
 }
 
 interface AuthLayoutProps {
-  eyebrow: string;
   title: string;
   subtitle: string;
   // The line under the card.
@@ -31,7 +30,6 @@ interface AuthLayoutProps {
 // The frame of the sign-in and sign-up pages: logo and language on top, a centered card with a
 // small heading, and a one-line caption below. The form itself is the children.
 export default function AuthLayout({
-  eyebrow,
   title,
   subtitle,
   footer,
@@ -58,9 +56,6 @@ export default function AuthLayout({
       <main className="flex flex-1 items-center justify-center px-4 py-8 sm:px-6">
         <div className="w-full max-w-[30rem] rounded-2xl border border-slate-200 bg-white px-6 py-9 shadow-sm sm:px-9">
           <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600">
-              {eyebrow}
-            </p>
             <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
             <p className="mx-auto mt-3 max-w-xs text-base leading-relaxed text-slate-500">
               {subtitle}

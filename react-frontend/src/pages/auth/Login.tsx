@@ -43,7 +43,6 @@ export default function Login() {
 
   return (
     <AuthLayout
-      eyebrow={t("auth.login.eyebrow")}
       title={t("auth.login.title")}
       subtitle={t("auth.login.subtitle")}
       footer={t("auth.login.footer")}

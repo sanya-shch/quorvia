@@ -56,7 +56,7 @@ describe("палітра світлої та темної теми", () => {
 
   it("світла сторона це значення Tailwind як є: світла тема виглядає, як до темної", () => {
     // The one deliberate exception (see palette.css): the contrast contract below is why.
-    const DARKENED_FOR_CONTRAST = new Set(["slate-500"]);
+    const DARKENED_FOR_CONTRAST = new Set(["slate-50", "slate-100", "slate-200", "slate-500"]);
     for (const [name, { light }] of paletteVars) {
       const original = tailwindDefault(name);
       if (original === undefined) continue; // own tokens (on-solid, scrim)

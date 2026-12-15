@@ -1,7 +1,10 @@
 @import "tailwindcss";
 @import "./palette.css";
+@import "@fontsource-variable/geist";
+@import "./organic.css";
 
 @theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --color-brand-primary: #4f46e5; /* indigo-600 */
   --color-brand-dark: #0f172a; /* slate-900 */
 

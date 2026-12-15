@@ -26,7 +26,7 @@ const layout = computed(() =>
     nodeWidth: 176,
     height: 330,
     nodePadding: 14,
-    minNodeHeight: 62,
+    minNodeHeight: 84,
     hideBelow: props.hideLowVolume ? LOW_VOLUME_SHARE : 0,
   }),
 );

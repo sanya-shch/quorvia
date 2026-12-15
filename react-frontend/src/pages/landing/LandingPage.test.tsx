@@ -19,9 +19,9 @@ describe("LandingPage", () => {
     renderPage();
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Форми, що думають далі за запитання.",
+      "Форми, що слухають, розуміють і адаптуються.",
     );
-    expect(screen.getByRole("link", { name: "Створити форму" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Почати створення" })).toHaveAttribute(
       "href",
       "/register",
     );
@@ -37,7 +37,7 @@ describe("LandingPage", () => {
       "/dashboard",
     );
     expect(screen.queryByRole("link", { name: "Увійти" })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Створити форму" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Почати створення" })).toHaveAttribute(
       "href",
       "/dashboard",
     );

@@ -58,9 +58,6 @@ export default function ReviewScreen({
               <EyeIcon />
             </span>
             <div className="min-w-0">
-              <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">
-                {t("viewer.review.eyebrow")}
-              </p>
               <h2
                 ref={headingRef}
                 tabIndex={-1}
