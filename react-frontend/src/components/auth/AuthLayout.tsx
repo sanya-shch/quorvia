@@ -29,12 +29,7 @@ interface AuthLayoutProps {
 
 // The frame of the sign-in and sign-up pages: logo and language on top, a centered card with a
 // small heading, and a one-line caption below. The form itself is the children.
-export default function AuthLayout({
-  title,
-  subtitle,
-  footer,
-  children,
-}: AuthLayoutProps) {
+export default function AuthLayout({ title, subtitle, footer, children }: AuthLayoutProps) {
   const { t } = useTranslation();
 
   return (

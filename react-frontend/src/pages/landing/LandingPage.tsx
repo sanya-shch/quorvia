@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { MAX_ADDITIONAL_LANGUAGES } from "@quorvia/shared-types";
 import { LanguageSwitcher } from "../../components/ui/LanguageSwitcher";
 import ThemeToggle from "../../components/ui/ThemeToggle";
 import { useAuthStore } from "../../store/useAuthStore";
@@ -9,7 +8,17 @@ import { IS_FOR_PORTFOLIO } from "../../config/portfolio";
 import { translateErrorCode } from "../../i18n/errorCodes";
 import { useStartDemo } from "./useStartDemo";
 import { AVAILABLE_TYPES } from "../builder/editor/questionTypeMeta";
-import { AnalyticsVisual, BuilderVisual, ControlVisual, HeroVisual, LanguagesVisual, LogicVisual, OutcomeVisual, RouteVisual, ScoringVisual } from "./LandingVisuals";
+import {
+  AnalyticsVisual,
+  BuilderVisual,
+  ControlVisual,
+  HeroVisual,
+  LanguagesVisual,
+  LogicVisual,
+  OutcomeVisual,
+  RouteVisual,
+  ScoringVisual,
+} from "./LandingVisuals";
 import AppIcon from "../../components/ui/AppIcon";
 
 // What the landing page promises: the types a user can pick in this deployment.
@@ -41,13 +50,7 @@ function Section({
   );
 }
 
-function SectionHeading({
-  title,
-  text,
-}: {
-  title: string;
-  text?: string;
-}) {
+function SectionHeading({ title, text }: { title: string; text?: string }) {
   return (
     <div className="max-w-2xl">
       <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{title}</h2>
@@ -212,78 +215,227 @@ function FeatureCard({
   );
 }
 
-function CheckList({ items }: { items: string[] }) {
-  return (
-    <ul className="mt-6 grid gap-2 text-sm font-medium text-slate-700 sm:grid-cols-2">
-      {items.map((item) => (
-        <li key={item} className="flex items-center gap-2">
-          <svg
-            aria-hidden="true"
-            className="h-4 w-4 shrink-0 text-emerald-700"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth="2.5"
-            stroke="currentColor"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-          </svg>
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 const COPY = {
   hero: "Forms that listen, understand, and adapt.",
-  heroX: "Build highly adaptive, conversational forms that react to respondents in real-time. Combine powerful conditional logic with a premium, tactile interface to maximize completion rates and capture higher quality data.",
-  primary: "Start building", secondary: "Explore features", tag: "No credit card required · Self-organizing logic",
-  h2: "More than forms. Build experiences that adapt.", h2t: "Traditional forms collect answers. Quorvia helps you create natural conversations that respond to your respondents in real-time.",
-  value: [["Fluid layout architecture", "The same rigid layouts limit engagement. Show, hide, and reorder questions dynamically based on answers, creating a tailored conversation."], ["Answers route instantly", "Instantly route respondents along dynamic pathways. Each user goes down a tailored sequence of questions based on their actions."], ["Deep response insight", "Unlock drop-off funnels, question-level timers, and behavioral metrics. See exactly where users leave and optimize your flow."]],
-  logicT: "Every answer can change what happens next.", logicX: "Build intelligent survey flows with flexible conditions and personalized respondent journeys, with clear paths from the first answer to the final outcome.", logicP: ["Conditional logic map: visualize dynamic branching paths with a clean, scalable diagram interface.", "Multi-language translations: translate forms into 10+ languages automatically, keeping variables synced."],
-  buildT: "Everything you need to build powerful forms.", buildX: "Quorvia offers a robust visual composition workspace. Create beautiful forms using drag-and-drop structuring, flexible elements, and strict validation.", buildP: ["Visual layout blocks: mix multiple-choice, short-form, email, rating, and file-upload fields organically.", "Instant preview: test logical branching and validation states instantly inside your editor side-by-side."],
-  flowT: "From idea to actionable insights.", flowX: "A streamlined, horizontal workflow engineered to take your queries from initial concept to deep response analysis.",
-  steps: [["Build", "Create beautiful forms using flexible blocks, multi-column grids, and our visual drag-and-drop builder."], ["Configure", "Set up conditional logic branches, custom response scoring, and hyper-personalized outcome journeys."], ["Collect", "Gather highly meaningful responses through beautiful, fast, and adaptive respondent experiences."], ["Analyze", "Discover hidden insights, evaluate complex ratings, and map precise drop-off funnels."]],
-  useT: "One platform. Many possibilities.", useX: "Quorvia adapts seamlessly to your operational workflows, delivering tailored logic for every scenario.",
-  use: [["Lead Qualification", "Qualify potential leads through adaptive, conversational questions and automatically flag high-value prospects."], ["Quizzes & Assessments", "Create highly interactive quizzes, set custom scoring systems, and personalized outcome evaluations instantly."], ["Customer Feedback", "Collect meaningful satisfaction scores, follow up on negative feedback instantly, and discover customer trends."], ["Recruitment Workflow", "Build clean evaluation structures, candidate intake logic, and multi-step pre-screening seamlessly."]],
-  intT: "Intelligent logic behind every response.", intX: "Quorvia processes responses dynamically as they are entered. Our conditional engine evaluates answers instantly against your custom parameters and routes respondents down the optimal pathway.", intP: ["No complex coding or rigid logic trees: simply map questions to outcomes and let the platform handle translation, validation, and branching rules behind the scenes.", "Auto-categorized · Instant routing"],
-  resT: "Turn answers into meaningful results.", resX: "Quorvia does not just collect responses. It evaluates them in real-time, delivering scored analytics and custom outcomes directly back to the respondent.",
-  outT: "Personalized Outcomes", outX: "Deliver unique recommendations or custom end screens based on respondent segments. Show tailored products, custom guides, or specific booking links tailored to their exact answers.",
-  ctlT: "Stay in control of every response.", ctlX: "Manage, filter, and restrict incoming submissions with precise control mechanisms that safeguard your dataset.", ctlP: ["Smart quotas: automatically close routes or forms when response targets are reached.", "Autosaved attempts: capture partial progress so users can resume where they left off seamlessly.", "Reliable validation: enforce strict data constraints at the question level instantly."],
-  anT: "Understand every answer. Discover every path.", anX: "Unlock granular drop-off analysis, question-level timing, and journey insights to maximize completion rates.",
-  langT: "One consistent experience in every language.", langX: "Quorvia automatically keeps translations in perfect sync. Switch languages seamlessly without breaking variables, logic, or custom validation rules.", langP: ["10+ supported languages", "Instant sync"],
-  ctaT: "Ready to build smarter forms?", ctaX: "Start building adaptive forms today and create more meaningful, high-converting experiences for your respondents.", ctaB: "Get started for free", types: (n: number) => `Works with ${n} question types.`,
+  heroX:
+    "Build highly adaptive, conversational forms that react to respondents in real-time. Combine powerful conditional logic with a premium, tactile interface to maximize completion rates and capture higher quality data.",
+  primary: "Start building",
+  secondary: "Explore features",
+  tag: "No credit card required · Self-organizing logic",
+  h2: "More than forms. Build experiences that adapt.",
+  h2t: "Traditional forms collect answers. Quorvia helps you create natural conversations that respond to your respondents in real-time.",
+  value: [
+    [
+      "Fluid layout architecture",
+      "The same rigid layouts limit engagement. Show, hide, and reorder questions dynamically based on answers, creating a tailored conversation.",
+    ],
+    [
+      "Answers route instantly",
+      "Instantly route respondents along dynamic pathways. Each user goes down a tailored sequence of questions based on their actions.",
+    ],
+    [
+      "Deep response insight",
+      "Unlock drop-off funnels, question-level timers, and behavioral metrics. See exactly where users leave and optimize your flow.",
+    ],
+  ],
+  logicT: "Every answer can change what happens next.",
+  logicX:
+    "Build intelligent survey flows with flexible conditions and personalized respondent journeys, with clear paths from the first answer to the final outcome.",
+  logicP: [
+    "Conditional logic map: visualize dynamic branching paths with a clean, scalable diagram interface.",
+    "Multi-language translations: translate forms into 10+ languages automatically, keeping variables synced.",
+  ],
+  buildT: "Everything you need to build powerful forms.",
+  buildX:
+    "Quorvia offers a robust visual composition workspace. Create beautiful forms using drag-and-drop structuring, flexible elements, and strict validation.",
+  buildP: [
+    "Visual layout blocks: mix multiple-choice, short-form, email, rating, and file-upload fields organically.",
+    "Instant preview: test logical branching and validation states instantly inside your editor side-by-side.",
+  ],
+  flowT: "From idea to actionable insights.",
+  flowX:
+    "A streamlined, horizontal workflow engineered to take your queries from initial concept to deep response analysis.",
+  steps: [
+    [
+      "Build",
+      "Create beautiful forms using flexible blocks, multi-column grids, and our visual drag-and-drop builder.",
+    ],
+    [
+      "Configure",
+      "Set up conditional logic branches, custom response scoring, and hyper-personalized outcome journeys.",
+    ],
+    [
+      "Collect",
+      "Gather highly meaningful responses through beautiful, fast, and adaptive respondent experiences.",
+    ],
+    [
+      "Analyze",
+      "Discover hidden insights, evaluate complex ratings, and map precise drop-off funnels.",
+    ],
+  ],
+  useT: "One platform. Many possibilities.",
+  useX: "Quorvia adapts seamlessly to your operational workflows, delivering tailored logic for every scenario.",
+  use: [
+    [
+      "Lead Qualification",
+      "Qualify potential leads through adaptive, conversational questions and automatically flag high-value prospects.",
+    ],
+    [
+      "Quizzes & Assessments",
+      "Create highly interactive quizzes, set custom scoring systems, and personalized outcome evaluations instantly.",
+    ],
+    [
+      "Customer Feedback",
+      "Collect meaningful satisfaction scores, follow up on negative feedback instantly, and discover customer trends.",
+    ],
+    [
+      "Recruitment Workflow",
+      "Build clean evaluation structures, candidate intake logic, and multi-step pre-screening seamlessly.",
+    ],
+  ],
+  intT: "Intelligent logic behind every response.",
+  intX: "Quorvia processes responses dynamically as they are entered. Our conditional engine evaluates answers instantly against your custom parameters and routes respondents down the optimal pathway.",
+  intP: [
+    "No complex coding or rigid logic trees: simply map questions to outcomes and let the platform handle translation, validation, and branching rules behind the scenes.",
+    "Auto-categorized · Instant routing",
+  ],
+  resT: "Turn answers into meaningful results.",
+  resX: "Quorvia does not just collect responses. It evaluates them in real-time, delivering scored analytics and custom outcomes directly back to the respondent.",
+  outT: "Personalized Outcomes",
+  outX: "Deliver unique recommendations or custom end screens based on respondent segments. Show tailored products, custom guides, or specific booking links tailored to their exact answers.",
+  ctlT: "Stay in control of every response.",
+  ctlX: "Manage, filter, and restrict incoming submissions with precise control mechanisms that safeguard your dataset.",
+  ctlP: [
+    "Smart quotas: automatically close routes or forms when response targets are reached.",
+    "Autosaved attempts: capture partial progress so users can resume where they left off seamlessly.",
+    "Reliable validation: enforce strict data constraints at the question level instantly.",
+  ],
+  anT: "Understand every answer. Discover every path.",
+  anX: "Unlock granular drop-off analysis, question-level timing, and journey insights to maximize completion rates.",
+  langT: "One consistent experience in every language.",
+  langX:
+    "Quorvia automatically keeps translations in perfect sync. Switch languages seamlessly without breaking variables, logic, or custom validation rules.",
+  langP: ["10+ supported languages", "Instant sync"],
+  ctaT: "Ready to build smarter forms?",
+  ctaX: "Start building adaptive forms today and create more meaningful, high-converting experiences for your respondents.",
+  ctaB: "Get started for free",
+  types: (n: number) => `Works with ${n} question types.`,
 };
 
 const COPY_UK: typeof COPY = {
   hero: "Форми, що слухають, розуміють і адаптуються.",
-  heroX: "Створюйте адаптивні діалогові форми, які реагують на респондентів у реальному часі. Поєднайте потужну умовну логіку з виразним інтерфейсом, щоб підвищити завершення та зібрати якісніші дані.",
-  primary: "Почати створення", secondary: "Дізнатися про можливості", tag: "Без кредитної картки · Самоорганізована логіка",
-  h2: "Більше ніж форми. Створюйте досвід, що адаптується.", h2t: "Звичайні форми збирають відповіді. Quorvia допомагає вести природну розмову, яка реагує на респондента в реальному часі.",
-  value: [["Гнучка архітектура розкладки", "Жорсткі макети знижують залученість. Показуйте, ховайте й переставляйте питання залежно від відповідей."], ["Відповіді миттєво задають маршрут", "Кожен респондент іде власним шляхом питань залежно від своїх дій."], ["Глибока аналітика відповідей", "Воронки відсіву, час на кожне питання та поведінкові метрики. Бачте, де саме люди йдуть, і покращуйте потік."]],
-  logicT: "Кожна відповідь може змінити, що буде далі.", logicX: "Будуйте розумні опитування з гнучкими умовами та персональним шляхом респондента від першої відповіді до результату.", logicP: ["Карта умовної логіки: наочна схема розгалужень.", "Переклад на 10+ мов: автоматично, зі збереженням змінних."],
-  buildT: "Усе, що потрібно для потужних форм.", buildX: "Візуальний редактор: перетягуйте блоки, комбінуйте елементи та задавайте сувору валідацію.", buildP: ["Візуальні блоки: вибір, коротка відповідь, email, шкала, файли.", "Миттєвий перегляд: перевіряйте логіку й валідацію поруч із редактором."],
-  flowT: "Від ідеї до корисних висновків.", flowX: "Простий послідовний процес від першої ідеї до глибокого аналізу відповідей.",
-  steps: [["Створення", "Збирайте форми з гнучких блоків, колонок і візуального конструктора."], ["Налаштування", "Умовні розгалуження, підрахунок балів і персональні результати."], ["Збір", "Отримуйте змістовні відповіді завдяки швидкому адаптивному досвіду."], ["Аналіз", "Знаходьте приховані інсайти та точні місця відсіву."]],
-  useT: "Одна платформа. Багато сценаріїв.", useX: "Quorvia підлаштовується під ваші процеси та дає потрібну логіку для кожного випадку.",
-  use: [["Кваліфікація лідів", "Відсівайте потенційних клієнтів адаптивними питаннями та позначайте цінних."], ["Квізи й оцінювання", "Інтерактивні квізи з власними балами та персональними результатами."], ["Відгуки клієнтів", "Збирайте оцінки, одразу реагуйте на негатив і бачте тренди."], ["Рекрутинг", "Чіткі анкети кандидатів і багатокрокове попереднє відбирання."]],
-  intT: "Розумна логіка за кожною відповіддю.", intX: "Quorvia обробляє відповіді одразу. Рушій умов порівнює їх із вашими параметрами та веде респондента оптимальним шляхом.", intP: ["Без коду й складних дерев: зіставте питання з результатами, решту зробить платформа.", "Автокатегорії · Миттєва маршрутизація"],
-  resT: "Перетворюйте відповіді на результати.", resX: "Quorvia не просто збирає відповіді, а оцінює їх у реальному часі та повертає респондентові бали й персональні результати.",
-  outT: "Персональні результати", outX: "Показуйте унікальні рекомендації чи кінцеві екрани залежно від сегмента: товари, гайди або посилання на запис.",
-  ctlT: "Контроль над кожною відповіддю.", ctlX: "Керуйте, фільтруйте й обмежуйте вхідні відповіді точними механізмами захисту даних.", ctlP: ["Розумні квоти: автоматично закривайте маршрути чи форму при досягненні цілі.", "Автозбереження спроб: респондент продовжить з того місця, де зупинився.", "Надійна валідація: суворі обмеження даних на рівні питання."],
-  anT: "Розумійте кожну відповідь. Бачте кожен шлях.", anX: "Детальний аналіз відсіву, час на питання та шляхи респондентів для вищого завершення.",
-  langT: "Єдиний досвід будь-якою мовою.", langX: "Quorvia тримає переклади синхронізованими. Перемикайте мови без поломки змінних, логіки чи валідації.", langP: ["10+ підтримуваних мов", "Миттєва синхронізація"],
-  ctaT: "Готові створювати розумніші форми?", ctaX: "Почніть будувати адаптивні форми вже сьогодні й створіть змістовніший досвід для респондентів.", ctaB: "Почати безкоштовно", types: (n: number) => `Працює з ${n} типами питань.`,
+  heroX:
+    "Створюйте адаптивні діалогові форми, які реагують на респондентів у реальному часі. Поєднайте потужну умовну логіку з виразним інтерфейсом, щоб підвищити завершення та зібрати якісніші дані.",
+  primary: "Почати створення",
+  secondary: "Дізнатися про можливості",
+  tag: "Без кредитної картки · Самоорганізована логіка",
+  h2: "Більше ніж форми. Створюйте досвід, що адаптується.",
+  h2t: "Звичайні форми збирають відповіді. Quorvia допомагає вести природну розмову, яка реагує на респондента в реальному часі.",
+  value: [
+    [
+      "Гнучка архітектура розкладки",
+      "Жорсткі макети знижують залученість. Показуйте, ховайте й переставляйте питання залежно від відповідей.",
+    ],
+    [
+      "Відповіді миттєво задають маршрут",
+      "Кожен респондент іде власним шляхом питань залежно від своїх дій.",
+    ],
+    [
+      "Глибока аналітика відповідей",
+      "Воронки відсіву, час на кожне питання та поведінкові метрики. Бачте, де саме люди йдуть, і покращуйте потік.",
+    ],
+  ],
+  logicT: "Кожна відповідь може змінити, що буде далі.",
+  logicX:
+    "Будуйте розумні опитування з гнучкими умовами та персональним шляхом респондента від першої відповіді до результату.",
+  logicP: [
+    "Карта умовної логіки: наочна схема розгалужень.",
+    "Переклад на 10+ мов: автоматично, зі збереженням змінних.",
+  ],
+  buildT: "Усе, що потрібно для потужних форм.",
+  buildX:
+    "Візуальний редактор: перетягуйте блоки, комбінуйте елементи та задавайте сувору валідацію.",
+  buildP: [
+    "Візуальні блоки: вибір, коротка відповідь, email, шкала, файли.",
+    "Миттєвий перегляд: перевіряйте логіку й валідацію поруч із редактором.",
+  ],
+  flowT: "Від ідеї до корисних висновків.",
+  flowX: "Простий послідовний процес від першої ідеї до глибокого аналізу відповідей.",
+  steps: [
+    ["Створення", "Збирайте форми з гнучких блоків, колонок і візуального конструктора."],
+    ["Налаштування", "Умовні розгалуження, підрахунок балів і персональні результати."],
+    ["Збір", "Отримуйте змістовні відповіді завдяки швидкому адаптивному досвіду."],
+    ["Аналіз", "Знаходьте приховані інсайти та точні місця відсіву."],
+  ],
+  useT: "Одна платформа. Багато сценаріїв.",
+  useX: "Quorvia підлаштовується під ваші процеси та дає потрібну логіку для кожного випадку.",
+  use: [
+    [
+      "Кваліфікація лідів",
+      "Відсівайте потенційних клієнтів адаптивними питаннями та позначайте цінних.",
+    ],
+    ["Квізи й оцінювання", "Інтерактивні квізи з власними балами та персональними результатами."],
+    ["Відгуки клієнтів", "Збирайте оцінки, одразу реагуйте на негатив і бачте тренди."],
+    ["Рекрутинг", "Чіткі анкети кандидатів і багатокрокове попереднє відбирання."],
+  ],
+  intT: "Розумна логіка за кожною відповіддю.",
+  intX: "Quorvia обробляє відповіді одразу. Рушій умов порівнює їх із вашими параметрами та веде респондента оптимальним шляхом.",
+  intP: [
+    "Без коду й складних дерев: зіставте питання з результатами, решту зробить платформа.",
+    "Автокатегорії · Миттєва маршрутизація",
+  ],
+  resT: "Перетворюйте відповіді на результати.",
+  resX: "Quorvia не просто збирає відповіді, а оцінює їх у реальному часі та повертає респондентові бали й персональні результати.",
+  outT: "Персональні результати",
+  outX: "Показуйте унікальні рекомендації чи кінцеві екрани залежно від сегмента: товари, гайди або посилання на запис.",
+  ctlT: "Контроль над кожною відповіддю.",
+  ctlX: "Керуйте, фільтруйте й обмежуйте вхідні відповіді точними механізмами захисту даних.",
+  ctlP: [
+    "Розумні квоти: автоматично закривайте маршрути чи форму при досягненні цілі.",
+    "Автозбереження спроб: респондент продовжить з того місця, де зупинився.",
+    "Надійна валідація: суворі обмеження даних на рівні питання.",
+  ],
+  anT: "Розумійте кожну відповідь. Бачте кожен шлях.",
+  anX: "Детальний аналіз відсіву, час на питання та шляхи респондентів для вищого завершення.",
+  langT: "Єдиний досвід будь-якою мовою.",
+  langX:
+    "Quorvia тримає переклади синхронізованими. Перемикайте мови без поломки змінних, логіки чи валідації.",
+  langP: ["10+ підтримуваних мов", "Миттєва синхронізація"],
+  ctaT: "Готові створювати розумніші форми?",
+  ctaX: "Почніть будувати адаптивні форми вже сьогодні й створіть змістовніший досвід для респондентів.",
+  ctaB: "Почати безкоштовно",
+  types: (n: number) => `Працює з ${n} типами питань.`,
 };
 
-function Split({ title, text, points, visual, flip = false }: { title: string; text: string; points: string[]; visual: ReactNode; flip?: boolean }) {
+function Split({
+  title,
+  text,
+  points,
+  visual,
+  flip = false,
+}: {
+  title: string;
+  text: string;
+  points: string[];
+  visual: ReactNode;
+  flip?: boolean;
+}) {
   return (
     <Section tone={flip ? "tinted" : undefined}>
       <div className="grid items-center gap-12 lg:grid-cols-2">
         <div className={flip ? "lg:order-2" : ""}>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
           <p className="mt-4 text-slate-600">{text}</p>
-          <ul className="mt-6 space-y-3">{points.map((p) => (<li key={p} className="flex gap-2 text-sm text-slate-700"><span aria-hidden="true" className="text-emerald-600">✓</span>{p}</li>))}</ul>
+          <ul className="mt-6 space-y-3">
+            {points.map((p) => (
+              <li key={p} className="flex gap-2 text-sm text-slate-700">
+                <span aria-hidden="true" className="text-emerald-700">
+                  ✓
+                </span>
+                {p}
+              </li>
+            ))}
+          </ul>
         </div>
         <div className={flip ? "lg:order-1" : ""}>{visual}</div>
       </div>
@@ -345,21 +497,36 @@ export default function LandingPage() {
         <Section id="features">
           <SectionHeading title={C.h2} text={C.h2t} />
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {C.value.map((x) => (<FeatureCard key={x[0]} title={x[0]} text={x[1]} />))}
+            {C.value.map((x) => (
+              <FeatureCard key={x[0]} title={x[0]} text={x[1]} />
+            ))}
           </div>
         </Section>
         <Split title={C.logicT} text={C.logicX} points={C.logicP} visual={<LogicVisual />} flip />
-        <Split title={C.buildT} text={C.buildX} points={[...C.buildP, C.types(QUESTION_TYPE_COUNT)]} visual={<BuilderVisual />} />
+        <Split
+          title={C.buildT}
+          text={C.buildX}
+          points={[...C.buildP, C.types(QUESTION_TYPE_COUNT)]}
+          visual={<BuilderVisual />}
+        />
         <Section id="how-it-works" tone="tinted">
           <SectionHeading title={C.flowT} text={C.flowX} />
           <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {C.steps.map((x, i) => (<li key={x[0]}><span className="font-mono text-xs text-indigo-600">0{i + 1}</span><h3 className="mt-2 font-bold">{x[0]}</h3><p className="mt-2 text-sm text-slate-600">{x[1]}</p></li>))}
+            {C.steps.map((x, i) => (
+              <li key={x[0]}>
+                <span className="font-mono text-xs text-indigo-600">0{i + 1}</span>
+                <h3 className="mt-2 font-bold">{x[0]}</h3>
+                <p className="mt-2 text-sm text-slate-600">{x[1]}</p>
+              </li>
+            ))}
           </ol>
         </Section>
         <Section id="use-cases">
           <SectionHeading title={C.useT} text={C.useX} />
           <div className="mt-10 grid gap-5 md:grid-cols-4">
-            {C.use.map((x) => (<FeatureCard key={x[0]} title={x[0]} text={x[1]} />))}
+            {C.use.map((x) => (
+              <FeatureCard key={x[0]} title={x[0]} text={x[1]} />
+            ))}
           </div>
         </Section>
         <Split title={C.intT} text={C.intX} points={C.intP} visual={<RouteVisual />} flip />
@@ -373,7 +540,9 @@ export default function LandingPage() {
         <Split title={C.ctlT} text={C.ctlX} points={C.ctlP} visual={<ControlVisual />} />
         <Section tone="tinted">
           <SectionHeading title={C.anT} text={C.anX} />
-          <div className="mt-10"><AnalyticsVisual /></div>
+          <div className="mt-10">
+            <AnalyticsVisual />
+          </div>
         </Section>
         <Split title={C.langT} text={C.langX} points={C.langP} visual={<LanguagesVisual />} flip />
 

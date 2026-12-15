@@ -4,13 +4,19 @@ body {
 }
 .rounded-2xl.border {
   border-radius: 1rem 1.3rem 1.05rem 1.2rem;
-  box-shadow: 0 2px 0 color-mix(in srgb, var(--color-slate-200) 70%, transparent), 0 10px 24px -20px rgb(60 45 30 / 0.35);
+  box-shadow:
+    0 2px 0 color-mix(in srgb, var(--color-slate-200) 70%, transparent),
+    0 10px 24px -20px rgb(60 45 30 / 0.35);
 }
 .rounded-2xl.border:nth-child(even) {
   border-radius: 1.3rem 1rem 1.2rem 1.05rem;
 }
 .landing {
-  background-image: radial-gradient(42rem 30rem at 85% 8rem, color-mix(in srgb, #c2410c 7%, transparent), transparent 70%);
+  background-image: radial-gradient(
+    42rem 30rem at 85% 8rem,
+    color-mix(in srgb, #c2410c 7%, transparent),
+    transparent 70%
+  );
 }
 .hand-underline {
   color: var(--color-indigo-600);
@@ -19,8 +25,17 @@ body {
   text-underline-offset: 0.18em;
 }
 @media (min-width: 768px) {
-  .landing section .grid > .border:nth-child(odd) { rotate: -0.5deg; }
-  .landing section .grid > .border:nth-child(even) { rotate: 0.4deg; translate: 0 0.85rem; }
-  .landing section .grid > .border:nth-child(3) { translate: 0 1.4rem; }
-  .landing section:nth-of-type(3n) { padding-block: 7rem 5.25rem; }
+  .landing section .grid > .border:nth-child(odd) {
+    rotate: -0.5deg;
+  }
+  .landing section .grid > .border:nth-child(even) {
+    rotate: 0.4deg;
+    translate: 0 0.85rem;
+  }
+  .landing section .grid > .border:nth-child(3) {
+    translate: 0 1.4rem;
+  }
+  .landing section:nth-of-type(3n) {
+    padding-block: 7rem 5.25rem;
+  }
 }
