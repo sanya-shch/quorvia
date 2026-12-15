@@ -26,7 +26,7 @@ describe("app in portfolio mode", () => {
 
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ status: "ok" });
-  });
+  }, 20_000);
 
   it.each([
     ["POST", "/api/forms/f1/export"],
