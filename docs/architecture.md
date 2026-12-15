@@ -236,6 +236,7 @@ Quorvia/
 │   └── shared-types/
 │
 ├── docs/                (architecture, security, API, guides)
+├── .github/            (CI)
 ├── docker-compose.yml
 ├── package.json
 └── pnpm-workspace.yaml

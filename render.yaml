@@ -1,0 +1,34 @@
+# Render Blueprint for the portfolio deployment of the API (docs/deployment.md).
+# Free web service: sleeps after 15 minutes without traffic and wakes in about a minute.
+# No worker and no Redis: the portfolio deployment runs no exports (IS_FOR_PORTFOLIO=true).
+services:
+  - type: web
+    name: quorvia-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    # NODE_ENV=production makes pnpm skip devDependencies, but prisma and tsx (devDependencies of the
+    # backend) are needed to migrate and to run the TypeScript sources, hence --prod=false.
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --filter survey-saas exec prisma generate
+    startCommand: corepack enable && pnpm --filter survey-saas exec prisma migrate deploy && pnpm --filter survey-saas start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: IS_FOR_PORTFOLIO
+        value: "true"
+      # Two proxies in front of the app: Vercel (rewrite) and Render's own. See docs/deployment.md
+      # ("Rate limits and client IPs") for how to check it.
+      - key: TRUST_PROXY
+        value: "2"
+      - key: JWT_SECRET
+        generateValue: true
+      # Neon pooled connection string.
+      - key: DATABASE_URL
+        sync: false
+      # Neon direct connection string (for migrations).
+      - key: DIRECT_URL
+        sync: false
+      # The origin of the Vercel frontend, e.g. https://quorvia.vercel.app
+      - key: CORS_ORIGIN
+        sync: false

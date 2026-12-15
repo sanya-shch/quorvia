@@ -1,0 +1,121 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Minimal permissions for GITHUB_TOKEN: CI only reads the code. Without an explicit
+# block the token gets the repository defaults (often read/write).
+permissions:
+  contents: read
+
+# A new push to the same branch/PR cancels the previous run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# The pnpm version is read from "packageManager" in the root package.json
+# (pnpm/action-setup picks it up automatically, so it is not repeated here as a
+# separate number that could drift from package.json).
+jobs:
+  # Formatting is checked once, on its own: it needs no build and fails fast.
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Most tests mock Prisma/Redis entirely (vi.mock); the integration tests run on PGlite
+      # (Postgres in WASM). A real Postgres/Redis (docker-compose.yml in the root) is not
+      # needed here, unlike local development.
+      # tsc catches what vitest does not check (types are not analyzed). Prisma Client
+      # is generated with a dummy DATABASE_URL: prisma.config.ts requires the variable,
+      # but generate does not connect to the database.
+      - run: pnpm --filter survey-saas exec prisma generate
+        env:
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+      - run: pnpm --filter survey-saas run typecheck
+      - run: pnpm --filter survey-saas test
+      - run: pnpm --filter @quorvia/condition-engine test
+      - run: pnpm --filter @quorvia/calculation-engine test
+
+  react-frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter form-builder-client run lint
+      - run: pnpm --filter form-builder-client test
+      # tsc -b (project references) + vite build: the same script as the local
+      # `pnpm run build`. The federation remote (vue_analytics) is not resolved at the
+      # host's build time: remotes in vite-plugin-federation are loaded at runtime in
+      # the browser, not when the host is built, so this job deliberately does not
+      # depend on vue-analytics-build.
+      - run: pnpm --filter form-builder-client run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: react-frontend-dist
+          path: react-frontend/dist
+          retention-days: 7
+
+  vue-analytics-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter vue-analytics test
+      # vue-tsc --noEmit + vite build (generates remoteEntry.js for Module Federation).
+      # The artifact is what a real deployment puts on a separate static host (for
+      # example Netlify/Vercel/GH Pages under another subdomain), so the react-frontend
+      # host can fetch remoteEntry.js from a stable URL. The deployment itself is not
+      # part of this file: it needs real hosting credentials, which this repo does not
+      # have.
+      - run: pnpm --filter vue-analytics run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vue-analytics-dist
+          path: vue-analytics/dist
+          retention-days: 7
+
+  # Known vulnerabilities in production dependencies. It does not block merging yet
+  # (continue-on-error): transitive advisories sometimes have no fix. Once the list
+  # is clean, remove continue-on-error.
+  dependency-audit:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm audit --prod --audit-level=high
